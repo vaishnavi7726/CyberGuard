@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberGuard - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f2f2f2;
+        }
+        h1 {
+            color: #333;
+        }
+        .email-box {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .threat-low {
+            color: green;
+        }
+        .threat-medium {
+            color: orange;
+        }
+        .threat-high {
+            color: red;
+        }
+        a {
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>Suspicious Emails Detected by CyberGuard</h1>
+
+    {% if suspicious_emails %}
+        {% for email in suspicious_emails %}
+            <div class="email-box">
+                <p><strong>From:</strong> {{ email.from }}</p>
+                <p><strong>Subject:</strong> {{ email.subject }}</p>
+                <p>
+                    <strong>Threat Level:</strong>
+                    <span class="threat-{{ email.threat_level|lower }}">{{ email.threat_level }}</span>
+                </p>
+                <p><strong>Suspicious Links:</strong></p>
+                <ul>
+                    {% for link in email.links %}
+                        <li><a href="{{ link }}" target="_blank">{{ link }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No suspicious emails detected in your recent messages. ✅</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</body>
+</html>
